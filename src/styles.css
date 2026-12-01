@@ -308,15 +308,13 @@
 @keyframes route-enter {
   from {
     opacity: 0;
-    transform: translate3d(0, 12px, 0);
   }
   to {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
   }
 }
 .route-transition {
-  animation: route-enter 750ms var(--ease-out) both;
+  animation: route-enter 750ms var(--ease-out);
 }
 
 .reveal-stagger > * {
@@ -768,7 +766,7 @@
 .portfolio-intro__video {
   display: block;
   width: min(100%, 80svh);
-  max-height: 60svh;
+  max-height: min(60svh, max(0px, calc(100svh - 200px)));
   aspect-ratio: 4 / 3;
   object-fit: contain;
   clip-path: inset(0 0 14%);
@@ -833,7 +831,7 @@
     font-size: clamp(20px, 5vw, 28px);
   }
   .portfolio-intro__video {
-    max-height: 54svh;
+    max-height: min(54svh, max(0px, calc(100svh - 200px)));
   }
 }
 @media (prefers-reduced-motion: reduce) {

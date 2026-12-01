@@ -70,9 +70,13 @@ export function PortfolioIntro({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (phase === "done") return;
+    const previousHtmlOverflow = document.documentElement.style.overflow;
     const previousOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
+    window.scrollTo(0, 0);
     return () => {
+      document.documentElement.style.overflow = previousHtmlOverflow;
       document.body.style.overflow = previousOverflow;
     };
   }, [phase]);
@@ -107,7 +111,6 @@ export function PortfolioIntro({ children }: { children: ReactNode }) {
                 }}
                 onEnded={() => {
                   setProgress(100);
-                  enterPortfolio();
                 }}
                 onPlaying={() => setPlaybackIssue(null)}
                 onError={() => setPlaybackIssue("unavailable")}

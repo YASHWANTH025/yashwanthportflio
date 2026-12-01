@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Github, Linkedin, Menu, X } from "lucide-react";
+import { Download, Github, Linkedin, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { publicAsset } from "@/lib/public-asset";
 
@@ -141,6 +141,15 @@ export function Navbar() {
                 <Icon size={20} strokeWidth={1.6} />
               </a>
             ))}
+            <a
+              href={publicAsset("/YI.pdf")}
+              download="Yashwanth-A-M-Resume.pdf"
+              aria-label="Download resume"
+              title="Download resume"
+              className={socialClass}
+            >
+              <Download size={20} strokeWidth={1.6} aria-hidden="true" />
+            </a>
           </div>
           <button
             className="rounded-md p-2 text-foreground lg:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"

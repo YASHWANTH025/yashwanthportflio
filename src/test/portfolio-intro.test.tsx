@@ -32,6 +32,8 @@ describe("Portfolio introduction", () => {
     expect(screen.getByRole("region", { name: "Portfolio introduction" })).toBeVisible();
     expect(screen.getByRole("button", { name: "Enter Portfolio" })).toBeVisible();
     expect(container.querySelector("main")?.parentElement).toHaveAttribute("inert");
+    expect(document.documentElement.style.overflow).toBe("hidden");
+    expect(document.body.style.overflow).toBe("hidden");
   });
 
   it("reveals the portfolio with an upward transition after the visitor enters", () => {
@@ -53,6 +55,8 @@ describe("Portfolio introduction", () => {
 
     expect(container.querySelector(".portfolio-intro")).toBeNull();
     expect(screen.getByRole("main")).toBeVisible();
+    expect(document.documentElement.style.overflow).toBe("");
+    expect(document.body.style.overflow).toBe("");
     unmount();
 
     render(
@@ -78,7 +82,7 @@ describe("Portfolio introduction", () => {
     expect(screen.getByRole("button", { name: "Enter Portfolio" })).toBeVisible();
   });
 
-  it("shows playback progress and enters automatically when the video completes", () => {
+  it("keeps the intro open after playback until the visitor enters", () => {
     const { container } = render(
       <PortfolioIntro>
         <main>Portfolio</main>
@@ -105,6 +109,10 @@ describe("Portfolio introduction", () => {
 
     const intro = screen.getByRole("region", { name: "Portfolio introduction" });
     expect(progress).toHaveAttribute("aria-valuenow", "100");
+    expect(intro).toHaveAttribute("data-phase", "playing");
+    expect(screen.getByRole("button", { name: "Enter Portfolio" })).toBeVisible();
+
+    fireEvent.click(screen.getByRole("button", { name: "Enter Portfolio" }));
     expect(intro).toHaveAttribute("data-phase", "leaving");
 
     act(() => vi.advanceTimersByTime(1400));
