@@ -8,13 +8,16 @@ export const profile = {
 };
 
 export const skills: { group: string; items: string[] }[] = [
-  { group: "Programming", items: ["Java", "JavaScript (ES6+)", "SQL"] },
+  { group: "Programming", items: ["Java", "JavaScript", "TypeScript", "SQL"] },
   {
     group: "Frontend",
-    items: ["HTML5", "CSS3", "React.js", "Bootstrap", "Tailwind CSS", "Responsive Design"],
+    items: ["HTML5", "CSS3", "React.js", "Vite", "Bootstrap", "Tailwind CSS"],
   },
-  { group: "Backend", items: ["Node.js", "Express.js", "REST APIs"] },
-  { group: "Databases", items: ["MySQL", "Firebase Firestore", "Supabase"] },
+  {
+    group: "Backend",
+    items: ["Core Java", "Spring Boot", "Node.js", "Express.js", "REST APIs"],
+  },
+  { group: "Databases", items: ["MySQL", "Supabase", "SQL Queries", "DBMS"] },
   {
     group: "AI & Tools",
     items: [
@@ -26,7 +29,14 @@ export const skills: { group: string; items: string[] }[] = [
       "VS Code",
       "Eclipse",
       "Figma",
+      "Google Antigravity",
+      "Claude AI",
+      "Cursor",
     ],
+  },
+  {
+    group: "Core Concepts",
+    items: ["Object-Oriented Programming", "SDLC", "Debugging", "Problem-Solving", "Chart.js"],
   },
 ];
 

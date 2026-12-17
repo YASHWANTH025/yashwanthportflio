@@ -1,42 +1,34 @@
 # Yashwanth Portfolio
 
-## Features
+Personal portfolio built with React, TypeScript, Vite, TanStack Router, and Tailwind CSS.
 
-- Modern UI/UX design
-- Smooth animations and transitions
-- Interactive product demonstrations
-- Responsive design for all devices
-- Clean and reusable components
+## Project structure
 
-## Tech Stack
+- `src/components/portfolio/` - Portfolio sections and browser-only UI behavior
+- `src/components/ui/` - Shared reusable interface components
+- `src/lib/resume.ts` - Profile, skills, projects, experience, education, and achievements
+- `src/routes/` - Application routes
+- `src/test/` - Vitest and Testing Library coverage
+- `public/` - Downloadable resume, certificates, logo, and browser assets
+- `.github/workflows/` - Deployment automation
 
-- React.js
-- Vite
-- JavaScript
-- HTML5
-- CSS3
-- Git & GitHub
+Update portfolio content in `src/lib/resume.ts` instead of editing individual sections. The application
+reads those values automatically.
 
-## Getting Started
-
-Clone the repository:
-
-```bash
-git clone <your-repository-url>
-```
-
-Install dependencies:
+## Development
 
 ```bash
 npm install
-```
-
-Run the project:
-
-```bash
 npm run dev
 ```
 
-## Developer
+## Validation
 
-**Yashwanth A M**
+```bash
+npm test
+npm run build
+```
+
+## Deployment
+
+The project uses the GitHub Actions workflow in `.github/workflows/deploy.yml`.

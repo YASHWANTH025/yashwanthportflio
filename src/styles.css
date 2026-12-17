@@ -747,12 +747,12 @@
   color: var(--foreground);
   transform: translate3d(0, 0, 0);
   transition:
-    transform 1400ms var(--ease-out),
-    opacity 1200ms var(--ease-out);
+    transform 1800ms var(--ease-out),
+    opacity 1500ms var(--ease-out);
 }
 .portfolio-intro[data-phase="leaving"] {
   opacity: 0;
-  transform: translate3d(0, -100%, 0);
+  transform: translate3d(0, -112%, 0);
   pointer-events: none;
 }
 .portfolio-intro__composition {
@@ -762,6 +762,13 @@
   gap: 20px;
   width: min(100%, 960px);
   padding: 24px;
+  transition:
+    transform 1800ms var(--ease-out),
+    opacity 1200ms var(--ease-out);
+}
+.portfolio-intro[data-phase="leaving"] .portfolio-intro__composition {
+  opacity: 0;
+  transform: translate3d(0, -8%, 0) scale(0.97);
 }
 .portfolio-intro__video {
   display: block;
@@ -770,6 +777,14 @@
   aspect-ratio: 4 / 3;
   object-fit: contain;
   clip-path: inset(0 0 14%);
+  transform: scale(1);
+  transition:
+    transform 1800ms var(--ease-out),
+    filter 1500ms var(--ease-out);
+}
+.portfolio-intro[data-phase="leaving"] .portfolio-intro__video {
+  transform: translate3d(0, -4%, 0) scale(1.06);
+  filter: brightness(0.82);
 }
 .portfolio-intro__name {
   margin: 0;

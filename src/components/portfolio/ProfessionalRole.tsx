@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const roles = ["Software Engineer", "Full-Stack Developer", "Creative Developer", "UI/UX Designer"];
+const roles = ["Full-Stack Developer", "Java Developer", "React Developer", "Backend Developer"];
 const roleCycleMs = 2500;
 
 export function ProfessionalRole() {

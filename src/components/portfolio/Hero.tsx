@@ -57,6 +57,13 @@ export function Hero() {
           </span>
         </h1>
         <ProfessionalRole />
+        <p
+          className="hero-fade mx-auto mt-5 max-w-[680px] text-base leading-relaxed text-muted-foreground md:text-lg"
+          style={{ animationDelay: "0.58s" }}
+        >
+          I develop responsive web applications, REST APIs, dashboards, and offline-first products
+          with practical, maintainable code.
+        </p>
         <div
           className="hero-fade mt-10 mb-28 flex flex-wrap items-center justify-center gap-3"
           style={{ animationDelay: "0.65s" }}

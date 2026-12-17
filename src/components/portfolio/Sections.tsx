@@ -51,6 +51,21 @@ export function About() {
           <p className="mx-auto mt-6 max-w-[750px] text-[clamp(1.1875rem,1.5vw,1.3125rem)] leading-[1.65] text-muted-foreground">
             {profile.summary}
           </p>
+          <dl className="mx-auto mt-10 grid max-w-[720px] grid-cols-1 gap-3 text-left sm:grid-cols-3">
+            {[
+              { value: `${projects.length}`, label: "Built projects" },
+              { value: `${certifications.length}`, label: "Certifications" },
+              { value: education.cgpa, label: "B.Tech CGPA" },
+            ].map((item) => (
+              <div
+                key={item.label}
+                className="rounded-2xl border border-border bg-card-grad px-5 py-5"
+              >
+                <dt className="text-sm text-muted-foreground">{item.label}</dt>
+                <dd className="mt-1 text-3xl font-medium text-foreground">{item.value}</dd>
+              </div>
+            ))}
+          </dl>
         </Reveal>
       </div>
     </section>

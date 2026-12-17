@@ -48,7 +48,7 @@ describe("Portfolio introduction", () => {
     expect(intro).toHaveAttribute("data-phase", "leaving");
     expect(HTMLMediaElement.prototype.pause).toHaveBeenCalled();
 
-    act(() => vi.advanceTimersByTime(1399));
+    act(() => vi.advanceTimersByTime(1799));
     expect(intro).toHaveAttribute("data-phase", "leaving");
 
     act(() => vi.advanceTimersByTime(1));
@@ -82,7 +82,7 @@ describe("Portfolio introduction", () => {
     expect(screen.getByRole("button", { name: "Enter Portfolio" })).toBeVisible();
   });
 
-  it("keeps the intro open after playback until the visitor enters", () => {
+  it("slows playback and automatically reveals the portfolio after the film ends", () => {
     const { container } = render(
       <PortfolioIntro>
         <main>Portfolio</main>
@@ -90,6 +90,9 @@ describe("Portfolio introduction", () => {
     );
     const video = container.querySelector("video");
     if (!video) throw new Error("Video missing");
+
+    fireEvent.loadedMetadata(video);
+    expect(video.playbackRate).toBe(0.85);
 
     Object.defineProperty(video, "duration", { configurable: true, value: 10 });
     Object.defineProperty(video, "currentTime", { configurable: true, value: 4 });
@@ -112,10 +115,16 @@ describe("Portfolio introduction", () => {
     expect(intro).toHaveAttribute("data-phase", "playing");
     expect(screen.getByRole("button", { name: "Enter Portfolio" })).toBeVisible();
 
-    fireEvent.click(screen.getByRole("button", { name: "Enter Portfolio" }));
+    act(() => vi.advanceTimersByTime(699));
+    expect(intro).toHaveAttribute("data-phase", "playing");
+
+    act(() => vi.advanceTimersByTime(1));
     expect(intro).toHaveAttribute("data-phase", "leaving");
 
-    act(() => vi.advanceTimersByTime(1400));
+    act(() => vi.advanceTimersByTime(1799));
+    expect(intro).toHaveAttribute("data-phase", "leaving");
+
+    act(() => vi.advanceTimersByTime(1));
     expect(container.querySelector(".portfolio-intro")).toBeNull();
     expect(screen.getByRole("main")).toBeVisible();
   });

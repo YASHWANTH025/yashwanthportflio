@@ -6,7 +6,8 @@ import { publicAsset } from "@/lib/public-asset";
 type IntroPhase = "playing" | "leaving" | "done";
 type PlaybackIssue = "autoplay-blocked" | "unavailable";
 
-const INTRO_EXIT_DURATION_MS = 1400;
+const INTRO_EXIT_DURATION_MS = 1800;
+const INTRO_COMPLETE_DELAY_MS = 700;
 let hasEnteredPortfolioInCurrentDocument = false;
 
 export function PortfolioIntro({ children }: { children: ReactNode }) {
@@ -69,6 +70,14 @@ export function PortfolioIntro({ children }: { children: ReactNode }) {
   }, [phase]);
 
   useEffect(() => {
+    if (phase !== "playing" || progress !== 100) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const timeout = window.setTimeout(enterPortfolio, reducedMotion ? 0 : INTRO_COMPLETE_DELAY_MS);
+    return () => window.clearTimeout(timeout);
+  }, [enterPortfolio, phase, progress]);
+
+  useEffect(() => {
     if (phase === "done") return;
     const previousHtmlOverflow = document.documentElement.style.overflow;
     const previousOverflow = document.body.style.overflow;
@@ -103,6 +112,9 @@ export function PortfolioIntro({ children }: { children: ReactNode }) {
                 preload="metadata"
                 disablePictureInPicture
                 aria-label="Cinematic 3D opening animation"
+                onLoadedMetadata={(event) => {
+                  event.currentTarget.playbackRate = 0.85;
+                }}
                 onTimeUpdate={(event) => {
                   const { currentTime, duration } = event.currentTarget;
                   if (Number.isFinite(duration) && duration > 0) {
