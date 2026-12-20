@@ -61,8 +61,8 @@ export function Hero() {
           className="hero-fade mx-auto mt-5 max-w-[680px] text-base leading-relaxed text-muted-foreground md:text-lg"
           style={{ animationDelay: "0.58s" }}
         >
-          I develop responsive web applications, REST APIs, dashboards, and offline-first products
-          with practical, maintainable code.
+          I love exploring new technologies and building meaningful applications that make everyday
+          tasks simpler and smarter.
         </p>
         <div
           className="hero-fade mt-10 flex flex-wrap items-center justify-center gap-3"

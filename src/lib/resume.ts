@@ -4,7 +4,7 @@ export const profile = {
   phone: "+91 63636 26713",
   email: "yashwanthyashum2003@gmail.com",
   summary:
-    "Recent B.Tech graduate in Information Technology with hands-on experience developing full-stack web and offline-first mobile applications, REST APIs, dashboards, and AI-enabled solutions.",
+    "Hi, I'm Yashwanth — an aspiring Software Engineer and recent Information Technology graduate passionate about turning ideas into meaningful digital experiences. I build responsive web applications, interactive dashboards, REST APIs and AI-enabled solutions. From crafting intuitive user interfaces with HTML, CSS, JavaScript and React to developing backend systems with Java and MySQL, I bring technology and creativity together to build scalable, efficient and user-friendly applications.",
 };
 
 export const skills: { group: string; items: string[] }[] = [
