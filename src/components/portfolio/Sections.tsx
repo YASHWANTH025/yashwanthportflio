@@ -18,10 +18,10 @@ import {
   experience,
   profile,
   projects,
-  skills,
 } from "@/lib/resume";
 import { cn } from "@/lib/utils";
 import { publicAsset } from "@/lib/public-asset";
+import { TechOrbit } from "./TechOrbit";
 
 function Eyebrow({ children }: { children: string }) {
   return (
@@ -434,39 +434,9 @@ export function Experience() {
 
 export function Skills() {
   return (
-    <section id="skills" className="px-5 py-28 md:py-36" aria-labelledby="skills-title">
-      <div className="mx-auto max-w-[1200px]">
-        <Reveal className="skills-heading mb-16 max-w-[960px] md:mb-20">
-          <p className="skills-heading__number mb-6 font-medium uppercase text-accent">
-            04 / Skills
-          </p>
-          <h2 id="skills-title" className="skills-heading__title text-foreground">
-            A toolkit across the stack.
-          </h2>
-        </Reveal>
-        <ol className="skills-list list-none p-0">
-          {skills.map((g, i) => (
-            <Reveal as="li" key={g.group} delay={i * 100} className="skills-row">
-              <h3 className="skills-row__label text-accent">{g.group}</h3>
-              <p className="skills-row__technologies">
-                {g.items.map((skill, si) => (
-                  <span
-                    key={skill}
-                    className="skill-chip"
-                    style={{ transitionDelay: `${180 + si * 45}ms` }}
-                  >
-                    {skill}
-                    {si < g.items.length - 1 && (
-                      <span className="skills-row__separator" aria-hidden="true">
-                        ·
-                      </span>
-                    )}
-                  </span>
-                ))}
-              </p>
-            </Reveal>
-          ))}
-        </ol>
+    <section id="skills" className="scroll-mt-3 px-5 py-16 md:py-20" aria-labelledby="skills-title">
+      <div className="mx-auto max-w-[1100px]">
+        <TechOrbit />
         <div className="skills-related mx-auto mt-12 flex w-full max-w-[950px] flex-col gap-7">
           <Reveal className="skills-related__reveal w-full">
             <Link

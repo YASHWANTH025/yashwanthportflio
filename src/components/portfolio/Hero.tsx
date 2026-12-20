@@ -65,7 +65,7 @@ export function Hero() {
           with practical, maintainable code.
         </p>
         <div
-          className="hero-fade mt-10 mb-28 flex flex-wrap items-center justify-center gap-3"
+          className="hero-fade mt-10 flex flex-wrap items-center justify-center gap-3"
           style={{ animationDelay: "0.65s" }}
         >
           <a
@@ -81,17 +81,16 @@ export function Hero() {
             Get in touch
           </a>
         </div>
-      </div>
-
-      <div
-        aria-hidden
-        className="hero-fade pointer-events-none absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-3"
-        style={{ animationDelay: "1.2s" }}
-      >
-        <span className="whitespace-nowrap text-[11px] uppercase tracking-[0.24em] text-muted-foreground">
-          Scroll to explore
-        </span>
-        <span className="scroll-indicator" />
+        <div
+          aria-hidden
+          className="hero-fade pointer-events-none mt-10 flex flex-col items-center gap-3"
+          style={{ animationDelay: "1.2s" }}
+        >
+          <span className="whitespace-nowrap text-[11px] uppercase tracking-[0.24em] text-foreground/70">
+            Scroll to explore
+          </span>
+          <span className="scroll-indicator" />
+        </div>
       </div>
       <div
         aria-hidden

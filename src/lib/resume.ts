@@ -119,9 +119,9 @@ export const experience = [
   },
   {
     role: "AI + Sustainability Virtual Intern",
-    org: "IBM SkillsBuild / AICTE",
-    period: "2025",
-    certificate: null,
+    org: "1M1B / AICTE / IBM SkillsBuild",
+    period: "Dec 2025 – Jan 2026",
+    certificate: "/ai-sustainability-virtual-internship-2026.pdf",
     points: [
       "Analyzed AI-based problem statements and developed structured solutions through project-based activities.",
       "Created technical documentation, workflow diagrams, and solution proposals.",
@@ -138,6 +138,12 @@ export const experience = [
 ];
 
 export const certifications = [
+  {
+    name: "AI for Sustainability Virtual Internship",
+    by: "1M1B / AICTE / IBM SkillsBuild",
+    year: "2026",
+    certificate: "/ai-sustainability-virtual-internship-2026.pdf",
+  },
   {
     name: "Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate",
     by: "Oracle University",

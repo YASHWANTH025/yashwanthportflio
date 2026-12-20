@@ -1,0 +1,212 @@
+.skills-orbit {
+  width: 100%;
+}
+
+.skills-orbit__stage {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 840px);
+  aspect-ratio: 840 / 683;
+  margin-inline: auto;
+  container-type: inline-size;
+}
+
+.skills-orbit__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.skills-orbit__heading,
+.skills-orbit__subtitle {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  width: 88%;
+  margin: 0;
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+.skills-orbit__heading {
+  top: 6.8%;
+  color: var(--foreground);
+  font-size: clamp(12px, 2.75cqi, 23px);
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  line-height: 1.25;
+}
+
+.skills-orbit__heading span {
+  color: color-mix(in oklch, var(--foreground) 70%, var(--muted-foreground));
+}
+
+.skills-orbit__subtitle {
+  top: 12.8%;
+  color: var(--muted-foreground);
+  font-size: clamp(10px, 1.9cqi, 16px);
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+}
+
+.skills-orbit__selection {
+  position: absolute;
+  z-index: 20;
+  top: 0;
+  left: 50%;
+  max-width: 75%;
+  margin: 0;
+  padding: clamp(3px, 0.7cqi, 6px) clamp(10px, 1.7cqi, 15px);
+  border: 1px solid oklch(1 0 0 / 15%);
+  border-radius: 999px;
+  background: oklch(0.13 0.008 265 / 88%);
+  color: var(--foreground);
+  font-size: clamp(9px, 1.35cqi, 12px);
+  line-height: 1.25;
+  text-align: center;
+  transform: translateX(-50%);
+  backdrop-filter: blur(12px);
+}
+
+.skills-orbit__top-button,
+.skills-orbit__moving-button {
+  position: absolute;
+  z-index: 5;
+  display: grid;
+  padding: 0;
+  place-items: center;
+  border: 1px solid oklch(1 0 0 / 12%);
+  background: #0d1017;
+  cursor: pointer;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    opacity 180ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.skills-orbit__top-button {
+  width: clamp(27px, 5.715cqi, 48px);
+  height: clamp(27px, 5.715cqi, 48px);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.skills-orbit__top-button svg {
+  width: clamp(16px, 3.1cqi, 26px);
+  height: clamp(16px, 3.1cqi, 26px);
+  transition: transform 180ms ease;
+}
+
+.skills-orbit__top-button:hover {
+  border-color: oklch(1 0 0 / 44%);
+  box-shadow: 0 0 16px oklch(1 0 0 / 12%);
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.skills-orbit__top-button[aria-pressed="true"] {
+  border-color: oklch(1 0 0 / 78%);
+  box-shadow: 0 0 14px oklch(1 0 0 / 15%);
+}
+
+.skills-orbit__moving-button {
+  top: 0;
+  left: 0;
+  width: clamp(18px, 3.1cqi, 26px);
+  height: clamp(18px, 3.1cqi, 26px);
+  border-color: transparent;
+  border-radius: 50%;
+  background: transparent;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+  will-change: transform, opacity;
+}
+
+.skills-orbit__moving-button svg {
+  width: clamp(10px, 1.67cqi, 14px);
+  height: clamp(10px, 1.67cqi, 14px);
+  overflow: visible;
+  filter: drop-shadow(0 0 2px currentColor);
+  transition: transform 180ms ease;
+}
+
+.skills-orbit__moving-button:hover {
+  filter: drop-shadow(0 0 5px currentColor);
+}
+
+.skills-orbit__moving-button:hover svg,
+.skills-orbit__top-button[aria-pressed="true"] svg,
+.skills-orbit__moving-button[aria-pressed="true"] svg {
+  transform: scale(1.12);
+}
+
+.skills-orbit__moving-button[aria-pressed="true"] {
+  border: 1.5px solid white;
+  box-shadow: 0 0 10px oklch(1 0 0 / 18%);
+}
+
+.skills-orbit__top-button:focus-visible,
+.skills-orbit__moving-button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .skills-orbit__stage {
+    width: min(calc(100% + 2.5rem), 840px);
+    margin-inline: -1.25rem;
+  }
+
+  .skills-orbit__heading {
+    top: 7.8%;
+    width: 98%;
+    font-size: clamp(11.5px, 3.5cqi, 14px);
+  }
+
+  .skills-orbit__subtitle {
+    top: 14.3%;
+    width: 92%;
+    font-size: clamp(9px, 2.5cqi, 12px);
+  }
+
+  .skills-orbit__top-button {
+    width: clamp(18px, 6.4cqi, 28px);
+    height: clamp(18px, 6.4cqi, 28px);
+  }
+
+  .skills-orbit__top-button svg {
+    width: clamp(12px, 3.8cqi, 17px);
+    height: clamp(12px, 3.8cqi, 17px);
+  }
+
+  .skills-orbit__moving-button {
+    width: clamp(16px, 5cqi, 23px);
+    height: clamp(16px, 5cqi, 23px);
+  }
+
+  .skills-orbit__moving-button svg {
+    width: clamp(9px, 2.5cqi, 12px);
+    height: clamp(9px, 2.5cqi, 12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-orbit__top-button,
+  .skills-orbit__moving-button {
+    transition: none;
+    will-change: auto;
+  }
+
+  .skills-orbit__top-button svg,
+  .skills-orbit__moving-button svg {
+    transition: none;
+  }
+}
