@@ -32,20 +32,32 @@
 }
 
 .skills-orbit__heading {
-  top: 6.8%;
+  top: 3%;
+  width: 96%;
   color: var(--foreground);
-  font-size: clamp(12px, 2.75cqi, 23px);
-  font-weight: 700;
-  letter-spacing: 0.015em;
-  line-height: 1.25;
+  font-size: clamp(20px, 4.3cqi, 36px);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .skills-orbit__heading {
+    background: var(--gradient-text);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
 }
 
 .skills-orbit__heading span {
   color: color-mix(in oklch, var(--foreground) 70%, var(--muted-foreground));
+  -webkit-text-fill-color: currentColor;
 }
 
 .skills-orbit__subtitle {
-  top: 12.8%;
+  top: 11%;
   color: var(--muted-foreground);
   font-size: clamp(10px, 1.9cqi, 16px);
   letter-spacing: 0.01em;
@@ -166,15 +178,16 @@
   }
 
   .skills-orbit__heading {
-    top: 7.8%;
+    top: 2%;
     width: 98%;
-    font-size: clamp(11.5px, 3.5cqi, 14px);
+    font-size: clamp(16px, 4.8cqi, 18px);
   }
 
   .skills-orbit__subtitle {
-    top: 14.3%;
+    top: 16%;
     width: 92%;
-    font-size: clamp(9px, 2.5cqi, 12px);
+    font-size: clamp(9px, 2.4cqi, 10px);
+    line-height: 1;
   }
 
   .skills-orbit__top-button {
@@ -195,6 +208,12 @@
   .skills-orbit__moving-button svg {
     width: clamp(9px, 2.5cqi, 12px);
     height: clamp(9px, 2.5cqi, 12px);
+  }
+}
+
+@container (min-width: 390px) {
+  .skills-orbit__subtitle {
+    top: 12%;
   }
 }
 
